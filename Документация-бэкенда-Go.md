@@ -58,3 +58,31 @@
 `{`<br>
 `"error":"Внутренняя ошибка сервера"`<br>
 `}`<br>
+
+### handlers.ProfileInfoHandler
+Данный хэндлер обрабатывает GET-запросы по пути /api/profile<br>
+Необходимо передать в заголовке jwt-токен<br>
+Токен будет проверен, и, если всё верно, то вернется информация о пользователе:
+`{`<br>
+		`Login       string   'json:"name"'`<br>
+		`Rating      int      'json:"rating"'`<br>
+		`Status      string   'json:"status"'`<br>
+		`Preferences []string 'json:"transportPreferences"'`<br>
+		`Documents   struct {`<br>
+			&nbsp;`Passport      string 'json:"passport"'`<br>
+			&nbsp;`DriverLicense string 'json:"driverLicense"'`<br>
+		`} 'json:"documents"'`<br>
+		`RentalStats struct {`<br>
+			&nbsp;`TotalRentals   int 'json:"totalRentals"'`<br>
+			&nbsp;`CurrentBalance int 'json:"currentBalance"'`<br>
+			&nbsp;`VehicleStats   struct {`<br>
+				&nbsp;&nbsp;`E_scooter int 'json:"e-scooter"'`<br>
+				&nbsp;&nbsp;`Bike      int 'json:"bike"'`<br>
+				&nbsp;&nbsp;`E_bike    int 'json:"e-bike"'`<br>
+			`} 'json:"vehicleStats"'`<br>
+		`}`<br>
+	`}`<br>
+В случае ошибки могут вернуться следующие ответы:
+`{"error":"Пользователь не найден"}`
+или
+`{"error":"Внутренняя ошибка сервера"}`
