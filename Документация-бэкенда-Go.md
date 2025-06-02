@@ -86,3 +86,17 @@
 `{"error":"Пользователь не найден"}`
 или
 `{"error":"Внутренняя ошибка сервера"}`
+
+### handlers.AddRideHandler
+Данный хэндлер добавляет в БД данные о прошедшей поездке по пути /api/add-ride<br>
+В теле запроса необходимо передать следующую информацию:<br>
+`{`<br>
+		&nbsp;`UserID      int    json:"user_id"`<br>
+		&nbsp;`TransportID int    json:"transport_id"`<br>
+		&nbsp;`StartTime   string json:"start_time"`<br>
+		&nbsp;`EndTime     string json:"end_time"`<br>
+		&nbsp;`Total       int    json:"total"`<br>
+`}`<br>
+
+В случае ошибки вернётся ответ следующего типа:<br>
+`{"error":"*описание ошибки*"}`<br>
