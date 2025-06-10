@@ -100,3 +100,16 @@
 
 В случае ошибки вернётся ответ следующего типа:<br>
 `{"error":"*описание ошибки*"}`<br>
+
+### handlers.RideInfoHandler
+Данный хэндлер возвращает список поездок пользователя по пути /api/rides<br>
+В теле запроса необходимо передать логин пользователя<br>
+Ответ имеет вид списка структур:<br>
+`{`<br>
+	&nbsp;`Start string json:"start"`<br>
+	&nbsp;`End   string json:"end"`<br>
+	&nbsp;`Total int    json:"total"`<br>
+	&nbsp;`Type  string json:"type"`<br>
+`}`<br>
+В случае ошибки вернётся ответ следующего типа:<br>
+`{"error":"*описание ошибки*"}`<br>
