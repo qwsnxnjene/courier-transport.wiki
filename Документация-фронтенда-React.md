@@ -47,7 +47,7 @@ npm test
 
 ### Ручное
 
-См. файл [TESTING.md](./TESTING.md)
+См. файл [TESTING.md](https://github.com/qwsnxnjene/courier-transport/blob/main/docs/TESTING.md)
 
 ## Стили
 
